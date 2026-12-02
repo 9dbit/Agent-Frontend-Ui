@@ -1596,6 +1596,12 @@
   ],
   "banners": [
     {
+      "id": "soft-tech-legend-ball-x1000",
+      "title": "Legend Ball X1000 · XD Play",
+      "image": "/assets/xd-play/legend-ball-x1000-hero-3x1-20261202.webp",
+      "path": "/play/originals/xdplay-legend-ball-x1000"
+    },
+    {
       "id": "soft-tech-empire-of-atlantis",
       "title": "Empire of Atlantis · XD Play",
       "image": "/assets/xd-play/empire-of-atlantis-hero-3x1.webp",

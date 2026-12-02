@@ -39,8 +39,9 @@ test('connected 64COR retains six XD Play cards even when storefront registers o
  assert.equal(atlantis.image,'/assets/xd-play/empire-of-atlantis-gold-border.webp');
  assert.equal(atlantis.hero,'/assets/xd-play/empire-of-atlantis-detail-square-lofi.webp');
  assert.equal(atlantis.heroAspect,'square');
- assert.equal(data.banners[0].id,'soft-tech-empire-of-atlantis');
- assert.equal(data.banners[0].image,'/assets/xd-play/empire-of-atlantis-hero-3x1.webp');
+ assert.equal(data.banners[0].id,'soft-tech-legend-ball-x1000');
+ assert.equal(data.banners[0].image,'/assets/xd-play/legend-ball-x1000-hero-3x1-20261202.webp');
+ assert.equal(data.banners[1].id,'soft-tech-empire-of-atlantis');
  for(const g of after.slice(0,3))assert.ok(g.backendId);
  for(const g of after.slice(3))assert.equal(g.backendId,undefined);
  assert.equal(after.find(g=>g.title==='Empire of Atlantis').comingSoon,true);
@@ -61,16 +62,22 @@ test('additional registered titles are still preserved without hiding local orig
  assert.ok(data.games.some(g=>g.backendId==='additional-id'));
 });
 
-test('Atlantis hero stays first while published banners remain without duplicates',async()=>{
+test('Legend hero stays first with Atlantis and published banners without duplicates',async()=>{
  const data={games:[...catalog.games],providers:[],promotions:[],banners:[...catalog.banners],sports:[],exclusive:[]};
  const pages=[
   {slug:'home',title:'64COR Home',banner_url:'/assets/remote-home.webp',link_url:'/'},
   {slug:'banner-atlantis',title:'Empire of Atlantis',banner_url:'/assets/remote-atlantis.webp',link_url:'/play/originals/xdplay-empire-of-atlantis'},
+  {slug:'banner-legend',title:'Featured original',banner_url:'/assets/remote-legend.webp',link_url:'/play/originals/xdplay-legend-ball-x1000'},
+  {slug:'banner-legend-promo',title:'Legend Ball X1000 · Main sekarang',banner_url:'/assets/remote-legend-promo.webp',link_url:'/games/legend'},
+  {slug:'banner-atlantis-promo',title:'Empire of Atlantis · Preview',banner_url:'/assets/remote-atlantis-promo.webp',link_url:'/games/atlantis'},
   {slug:'banner-other',title:'Another game',banner_url:'/assets/remote-other.webp',link_url:'/games/other'}
  ];
  await setup([],pages)(data);
- assert.equal(data.banners[0].image,'/assets/xd-play/empire-of-atlantis-hero-3x1.webp');
+ assert.equal(data.banners[0].image,'/assets/xd-play/legend-ball-x1000-hero-3x1-20261202.webp');
+ assert.equal(data.banners[1].image,'/assets/xd-play/empire-of-atlantis-hero-3x1.webp');
+ assert.equal(data.banners.filter(b=>b.path==='/play/originals/xdplay-legend-ball-x1000').length,1);
  assert.equal(data.banners.filter(b=>b.path==='/play/originals/xdplay-empire-of-atlantis').length,1);
+ assert.equal(data.banners.length,4);
  assert.ok(data.banners.some(b=>b.image==='/assets/remote-home.webp'));
  assert.ok(data.banners.some(b=>b.image==='/assets/remote-other.webp'));
 });
