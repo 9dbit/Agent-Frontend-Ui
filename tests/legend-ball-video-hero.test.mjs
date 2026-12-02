@@ -10,7 +10,7 @@ const css=readFileSync('public/liquid.css','utf8');
 
 test('Legend Ball square detail shows approved Kling 3.0 video while thumbnail stays unchanged',()=>{
  assert.ok(game);
- assert.equal(game.video,'https://d2ol7oe51mr4n9.cloudfront.net/user_3IjqYUczuG9elCX3y0j3snqLYXf/689363db-3226-43a2-95e0-f24bbd7951c7.mp4');
+ assert.equal(game.video,'https://d2ol7oe51mr4n9.cloudfront.net/user_3IjqYUczuG9elCX3y0j3snqLYXf/196d4bfd-ce3d-4baf-a9d9-9a49f13b7356.mp4');
  assert.equal(game.heroAspect,'square');
  assert.equal(game.videoPoster,game.hero);
  assert.equal(game.image,'/assets/xd-play/legend-ball-x1000-art-20261128.webp');
@@ -25,6 +25,8 @@ test('CDN media load permitted by CSP only for videos',()=>{
 test('Animated detail hero has 1:1 responsive frame without cropping',()=>{
  assert.ok(css.includes('.original-detail--square .original-video'));
  assert.ok(css.includes('width:min(100%,720px)'));
+ assert.ok(css.includes('.original-video-frame'));
+ assert.ok(readFileSync('public/index.html','utf8').includes('/hero-video.js'));
  assert.ok(css.includes('object-fit:contain'));
 });
 

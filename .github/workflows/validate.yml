@@ -28,4 +28,4 @@ jobs:
       - name: Test video warmup
         run: node --test tests/video-warmup.test.mjs
       - name: Test remaining modules
-        run: node --test tests/client-demo.test.mjs tests/discovery.test.mjs tests/proxy.test.mjs tests/seo.test.mjs tests/server.test.mjs tests/state.test.mjs tests/legend-ball-video-hero.test.mjs
+        run: node --test tests/client-demo.test.mjs tests/discovery.test.mjs tests/proxy.test.mjs tests/seo.test.mjs tests/server.test.mjs tests/state.test.mjs tests/legend-ball-video-hero.test.mjs tests/hero-video.test.mjs
