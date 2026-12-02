@@ -117,7 +117,7 @@ body::before{background:radial-gradient(ellipse at 0% 38%,#a0004599,transparent 
 /* Keep the reference header notification visible at narrow breakpoints. */
 .header-account>.inbox-button{display:inline-grid}
 
-/* 64COR / Soft Tech: consistent rounded surfaces across every destination. */
+/* 64COR / XD Play: consistent rounded surfaces across every destination. */
 @font-face{font-family:CorPixel;src:url('/fonts/64cor-pixel.woff2') format('woff2');font-display:swap}
 :root{--radius:24px}
 .header .logo img{aspect-ratio:29/7;width:100%;max-height:42px}
@@ -451,4 +451,111 @@ main:not(.home-page) .promotion-list{padding:16px}.promo-detail>div{border-radiu
  .search-results .game-grid .game-image{border-radius:18%}
  .search-results .game-grid .game-card--portrait .game-image{border-radius:14px}
  .search-results .game-grid .game-name{font-size:10px;margin-top:5px}
+}
+
+/* Keep contact at the right edge when unavailable categories are omitted. */
+.main-nav > .nav-item[href="/contact"] { grid-column: -2 / -1; }
+
+/* XD Play: 3-by-2 square original game thumbnails and accessible preview state. */
+.soft-tech-art{position:relative}
+.soft-tech-art img{display:block;object-fit:cover}
+.original-static-hero{display:flex;justify-content:center;align-items:center;background:radial-gradient(ellipse at center,#07356c 0%,#1c092c 70%,#0d061c 100%);overflow:hidden}
+.original-static-hero .original-static-image{display:block;width:auto;max-width:100%;height:100%;aspect-ratio:1;object-fit:cover;border-radius:0}
+.original-play.is-disabled{cursor:not-allowed;opacity:.68;pointer-events:none}
+/* Atlantis product page: show the complete 3:1 artwork without a square crop. */
+.original-static-hero .original-static-image--wide{
+ display:block;width:100%;max-width:100%;height:100%;aspect-ratio:3/1;object-fit:cover;
+}
+
+/* 64COR compact fixed header: exactly 15% lower than 82px desktop / 70px mobile. */
+:root{--header-height:69.7px}
+@media(max-width:599px){:root{--header-height:59.5px}}
+
+/* Original game detail needs breathing room beneath the fixed global header. */
+.original-game-page #main{padding-top:clamp(18px,2.5vw,28px)}
+
+/* Square Atlantis detail artwork, centered and uncropped, without affecting 3:1 homepage banners. */
+.original-detail--square .original-static-hero{
+ display:block;
+ width:min(100%,720px);
+ aspect-ratio:1/1;
+ height:auto;
+ margin-inline:auto;
+ border-radius:22px;
+ background:#05131c;
+ overflow:hidden;
+}
+.original-detail--square .original-static-hero .original-static-image{
+ display:block;
+ width:100%;
+ height:100%;
+ max-width:none;
+ aspect-ratio:1/1;
+ object-fit:cover;
+}
+@media(max-width:599px){
+ .original-game-page #main{padding-top:18px}
+ .original-detail--square .original-static-hero{border-radius:18px}
+}
+
+/* Legend Ball X1000: square animated detail hero, uncropped on mobile and desktop. */
+.original-detail--square .original-video{
+ display:block;width:min(100%,720px);height:auto;aspect-ratio:1/1;
+ margin-inline:auto;object-fit:contain;border-radius:22px;background:#05131c;
+}
+@media(max-width:599px){.original-detail--square .original-video{border-radius:18px}}
+
+
+/* 64COR branded skeleton: no internal platform text in initial view. */
+#app>.boot{
+ display:flex;flex-direction:column;align-items:center;min-height:100svh;
+ padding:clamp(18px,3vw,32px) 16px 60px;
+ background:radial-gradient(circle at 48% 20%,#34133c 0,#160b25 50%,#0d0919 100%);
+}
+#app>.boot .boot-top{display:flex;align-items:center;justify-content:space-between;gap:18px;width:min(100%,1100px);height:48px}
+#app>.boot .boot-brand{display:inline-flex;font-family:DogicaPixel,monospace;font-size:clamp(23px,4vw,34px);font-style:normal;line-height:1.1;letter-spacing:-1px;transform:skewX(-15deg);white-space:nowrap;font-synthesis:none}
+#app>.boot .boot-brand span:first-child{color:#ff183c}
+#app>.boot .boot-brand span:last-child{color:#fff}
+#app>.boot .boot-top-pill{width:90px;height:28px;border-radius:999px;background:#ffffff12}
+#app>.boot .boot-content{width:min(100%,720px);margin:clamp(16px,3vw,34px) auto 0}
+#app>.boot .boot-hero-skeleton{position:relative;width:100%;aspect-ratio:1/1;max-height:70vh;border:1px solid #ffffff13;border-radius:22px;overflow:hidden;background:linear-gradient(115deg,#20112e,#3b2350 47%,#1b102d 85%)}
+#app>.boot .boot-hero-skeleton::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,#ffffff12,transparent);animation:cor-skeleton-shimmer 1.7s ease-in-out infinite}
+#app>.boot .boot-copy-skeleton{display:grid;gap:12px;margin-top:22px}
+#app>.boot .boot-copy-skeleton span{height:12px;border-radius:99px;background:linear-gradient(90deg,#ffffff0c,#ffffff22,#ffffff0c);animation:cor-skeleton-pulse 1.6s ease-in-out infinite}
+#app>.boot .boot-copy-skeleton span:nth-child(1){width:72%}
+#app>.boot .boot-copy-skeleton span:nth-child(2){width:94%;animation-delay:.15s}
+#app>.boot .boot-copy-skeleton span:nth-child(3){width:57%;animation-delay:.3s}
+#app>.boot .boot-loading-track{height:5px;width:100%;border-radius:99px;margin-top:25px;background:#ffffff1b;overflow:hidden}
+#app>.boot .boot-loading-progress{display:block;width:38%;height:100%;border-radius:inherit;transform:translateX(-120%);background:linear-gradient(90deg,#f33c61,#ffbd46);animation:cor-skeleton-progress 1.4s ease-in-out infinite}
+
+/* Legend Ball video: skeleton stays visible until a real playback frame. */
+.original-detail--square .original-video-frame{
+ position:relative;display:block;width:min(100%,720px);aspect-ratio:1/1;
+ height:auto;overflow:hidden;margin-inline:auto;border-radius:22px;background:#100817;
+ isolation:isolate;
+}
+.original-detail--square .original-video-frame>.original-video{
+ display:block;position:absolute;inset:0;width:100%;height:100%;aspect-ratio:1/1;
+ object-fit:contain;border-radius:inherit;margin:0;background:#100817;
+}
+.original-detail--square .original-video-frame>.original-video.is-awaiting-playback{opacity:0}
+.original-video-loading{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:20px;z-index:1;background:radial-gradient(circle at 50% 40%,#251f43 0,#0c0a20 68%,#060815 100%)}
+.original-video-loading::before{content:"";width:42%;aspect-ratio:1;border-radius:24px;background:linear-gradient(115deg,#ffffff08,#ffffff1d,#ffffff08);box-shadow:0 0 26px #503f8066;animation:cor-skeleton-pulse 1.4s ease-in-out infinite}
+.original-video-loading .original-video-bar{display:block;width:min(62%,320px);height:5px;border-radius:99px;background:#ffffff20;overflow:hidden}
+.original-video-loading .original-video-bar::after{content:"";display:block;height:100%;width:40%;background:linear-gradient(90deg,#ff356d,#ffca63);border-radius:inherit;animation:cor-skeleton-progress 1.4s ease-in-out infinite}
+.original-video-play{position:absolute;inset:auto 50% 12%;transform:translateX(50%);z-index:3;min-height:48px;width:max-content;max-width:85%;padding:10px 26px;border-radius:999px;background:#ef1431;color:white;border:1px solid #ffb7c578;box-shadow:0 8px 30px #020009bb;letter-spacing:.02em;font-weight:700}
+.original-video-play[hidden],.original-video-loading[hidden]{display:none!important}
+.original-video-play:focus-visible{outline:3px solid #ffe8a7;outline-offset:3px}
+@keyframes cor-skeleton-shimmer{to{transform:translateX(100%)}}
+@keyframes cor-skeleton-pulse{0%,100%{opacity:.48}50%{opacity:1}}
+@keyframes cor-skeleton-progress{from{transform:translateX(-120%)}to{transform:translateX(310%)}}
+@media(max-width:599px){
+ #app>.boot{padding-inline:12px}
+ #app>.boot .boot-hero-skeleton{border-radius:18px}
+ .original-detail--square .original-video-frame{border-radius:18px}
+}
+@media(prefers-reduced-motion:reduce){
+ #app>.boot .boot-hero-skeleton::after,#app>.boot .boot-copy-skeleton span,#app>.boot .boot-loading-progress,
+ .original-video-loading::before,.original-video-loading .original-video-bar::after{animation:none}
+ #app>.boot .boot-loading-progress{transform:translateX(75%)}
 }

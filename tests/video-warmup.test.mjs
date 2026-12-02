@@ -4,7 +4,9 @@ import {readFileSync} from 'node:fs';
 import {JSDOM} from 'jsdom';
 
 const script=readFileSync('public/video-warmup.js','utf8');
-const originals=JSON.parse(readFileSync('public/data.json','utf8')).games.filter(g=>g.provider==='soft-tech');
+const originals=JSON.parse(readFileSync('public/data.json','utf8')).games.filter(g=>g.provider==='soft-tech'&&g.video);
+const localOriginals=originals.filter(g=>g.video.startsWith('/assets/'));
+const remoteOriginals=originals.filter(g=>/^https:\/\//.test(g.video));
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
 
 function setup(t,fetcher){
@@ -23,19 +25,19 @@ function setup(t,fetcher){
   return {w,requests,loads,showDetail};
 }
 
-test('all hero downloads start on homepage and completed media is reused on repeated detail navigation',async t=>{
+test('local hero downloads warm on homepage and are reused on repeated detail navigation',async t=>{
   const ui=setup(t,async path=>({ok:true,blob:async()=>({path})}));
   assert.equal(ui.w.document.querySelector('video'),null);
-  assert.deepEqual(ui.requests.map(r=>r.url),originals.map(g=>g.video));
+  assert.deepEqual(ui.requests.map(r=>r.url),localOriginals.map(g=>g.video));
   assert.ok(ui.requests.every(r=>r.options.cache==='force-cache'));
   await tick();
-  for(const game of [originals[0],originals[1],originals[0]]){
+  for(const game of [localOriginals[0],localOriginals[1],localOriginals[0]]){
     const video=ui.showDetail(game.video);
     await tick();
     assert.equal(video.querySelector('source').src,'blob:https://example.test/'+game.video);
     assert.equal(video.muted,true);
   }
-  assert.equal(ui.requests.length,3,'Navigation must not fetch the files again');
+  assert.equal(ui.requests.length,localOriginals.length,'Navigation must not fetch the files again');
   assert.equal(ui.loads.length,3,'Each new hero attaches the warmed media once');
 });
 
@@ -52,4 +54,21 @@ test('an unfinished download can attach later while a failed warmup preserves th
   const failed=ui.showDetail(originals[1].video);
   await tick();
   assert.equal(failed.querySelector('source').getAttribute('src'),originals[1].video);
+});
+
+test('external Kling video uses its direct URL, without CDN warmup on homepage',async t=>{
+  assert.ok(remoteOriginals.some(g=>g.id==='xdplay-legend-ball-x1000'));
+  const ui=setup(t,async path=>({ok:true,blob:async()=>({path})}));
+  await tick();
+  const initialRequests=ui.requests.map(r=>r.url);
+  for(const game of remoteOriginals){
+    const video=ui.showDetail(game.video);
+    await tick();
+    assert.equal(video.querySelector('source').getAttribute('src'),game.video);
+    // JSDOM does not reflect HTML's muted attribute into media.muted unless JS sets it;
+    // source video uses the HTML muted/playsinline contract until the browser loads media.
+    assert.equal(video.hasAttribute('muted'),true);
+    assert.equal(video.hasAttribute('playsinline'),true);
+  }
+  assert.deepEqual(ui.requests.map(r=>r.url),initialRequests,'External CDN content must not be fetched on homepage');
 });
