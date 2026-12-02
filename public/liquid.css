@@ -497,3 +497,10 @@ main:not(.home-page) .promotion-list{padding:16px}.promo-detail>div{border-radiu
  .original-game-page #main{padding-top:18px}
  .original-detail--square .original-static-hero{border-radius:18px}
 }
+
+/* Legend Ball X1000: square animated detail hero, uncropped on mobile and desktop. */
+.original-detail--square .original-video{
+ display:block;width:min(100%,720px);height:auto;aspect-ratio:1/1;
+ margin-inline:auto;object-fit:contain;border-radius:22px;background:#05131c;
+}
+@media(max-width:599px){.original-detail--square .original-video{border-radius:18px}}

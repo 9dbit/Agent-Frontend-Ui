@@ -1559,7 +1559,9 @@
       ],
       "launchUrl": "https://legendballx.xd-play.com/play/",
       "description": "Legenda bola dan dunia fantasi kosmik. Akses demo produksi XD Play dengan kredit virtual.",
-      "heroAspect": "square"
+      "heroAspect": "square",
+      "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_3IjqYUczuG9elCX3y0j3snqLYXf/689363db-3226-43a2-95e0-f24bbd7951c7.mp4",
+      "videoPoster": "/assets/xd-play/legend-ball-x1000-art-20261128.webp"
     },
     {
       "id": "xdplay-gachamon",
