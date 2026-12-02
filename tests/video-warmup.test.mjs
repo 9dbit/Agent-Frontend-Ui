@@ -65,7 +65,10 @@ test('external Kling video uses its direct URL, without CDN warmup on homepage',
     const video=ui.showDetail(game.video);
     await tick();
     assert.equal(video.querySelector('source').getAttribute('src'),game.video);
-    assert.equal(video.muted,true);
+    // JSDOM does not reflect HTML's muted attribute into media.muted unless JS sets it;
+    // source video uses the HTML muted/playsinline contract until the browser loads media.
+    assert.equal(video.hasAttribute('muted'),true);
+    assert.equal(video.hasAttribute('playsinline'),true);
   }
   assert.deepEqual(ui.requests.map(r=>r.url),initialRequests,'External CDN content must not be fetched on homepage');
 });
